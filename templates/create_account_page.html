@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block create_account_page_css %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/create_account_page.css' %}">
+{% endblock create_account_page_css %}
+
+
+{% block create_account_page %}
+<div class="createAccountDiv">
+    <div class="createAccountHeading">Create Your Account</div>
+    <form action="create-user" method="post">
+        {% csrf_token %}
+        <label for="username">Username:</label>
+        <input type="username" id="username" class="username" name="username">
+        <label for="email">Email:</label>
+        <input type="email" id="email" class="email" name="email">
+        <label for="password">Password:</label>
+        <input type="password" id="password" class="password" name="password">
+        <input type="hidden" name="page_url" value="{{page_url}}">
+        <button class="createAccountButton">Create Account</button>
+    </form>
+</div>
+{% endblock create_account_page %}

@@ -1,0 +1,132 @@
+:root {
+    --account-navy: #131921;
+    --account-blue: #232f3e;
+    --account-bg: #eaeded;
+    --account-card: #ffffff;
+    --account-text: #0f1111;
+    --account-border: #d5d9d9;
+    --account-link: #007185;
+    --account-link-hover: #c7511f;
+    --account-gold: #ffd814;
+    --account-gold-dark: #f7ca00;
+    --account-gold-border: #f0c14b;
+}
+
+body {
+    background:
+        linear-gradient(180deg, var(--account-blue) 0, var(--account-blue) 150px, var(--account-bg) 150px, var(--account-bg) 100%);
+}
+
+.createAccountDiv {
+    width: min(430px, calc(100% - 28px));
+    margin: 46px auto 56px;
+    padding: 30px 28px 24px;
+    border: 1px solid var(--account-border);
+    border-radius: 10px;
+    background-color: var(--account-card);
+    box-shadow: 0 10px 28px rgba(15, 17, 17, 0.14);
+}
+
+.createAccountHeading {
+    margin-bottom: 24px;
+    color: var(--account-navy);
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.createAccountDiv form {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.createAccountDiv label {
+    color: var(--account-text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.createAccountDiv input[type="username"],
+.createAccountDiv input[type="email"],
+.createAccountDiv input[type="password"],
+.createAccountDiv .username,
+.createAccountDiv .email,
+.createAccountDiv .password {
+    width: 100%;
+    min-height: 44px;
+    margin-bottom: 9px;
+    padding: 8px 12px;
+    border: 1px solid #a6a6a6;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: var(--account-text);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.createAccountDiv input[type="username"]:focus,
+.createAccountDiv input[type="email"]:focus,
+.createAccountDiv input[type="password"]:focus,
+.createAccountDiv .username:focus,
+.createAccountDiv .email:focus,
+.createAccountDiv .password:focus {
+    border-color: var(--account-gold-border);
+    box-shadow: 0 0 0 3px rgba(240, 193, 75, 0.25);
+}
+
+.createAccountButton {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 8px;
+    border: 1px solid var(--account-gold-border);
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffe875 0%, var(--account-gold) 100%);
+    color: #111111;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0;
+    box-shadow: 0 2px 5px rgba(15, 17, 17, 0.14);
+    transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+}
+
+.createAccountButton:hover {
+    background: linear-gradient(180deg, #ffdf4f 0%, var(--account-gold-dark) 100%);
+    box-shadow: 0 4px 10px rgba(15, 17, 17, 0.16);
+}
+
+.createAccountButton:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px rgba(15, 17, 17, 0.16);
+}
+
+@media (max-width: 640px) {
+    body {
+        background:
+            linear-gradient(180deg, var(--account-blue) 0, var(--account-blue) 110px, var(--account-bg) 110px, var(--account-bg) 100%);
+    }
+
+    .createAccountDiv {
+        width: min(100% - 18px, 430px);
+        margin: 24px auto 38px;
+        padding: 24px 18px 20px;
+        border-radius: 8px;
+    }
+
+    .createAccountHeading {
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+
+    .createAccountDiv input[type="username"],
+    .createAccountDiv input[type="email"],
+    .createAccountDiv input[type="password"],
+    .createAccountDiv .username,
+    .createAccountDiv .email,
+    .createAccountDiv .password,
+    .createAccountButton {
+        min-height: 42px;
+    }
+}

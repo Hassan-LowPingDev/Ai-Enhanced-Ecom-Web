@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block product_page_css %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/product_page.css' %}">
+<script src="{% static '/js/product_page.js' %}" defer></script>
+{% endblock product_page_css %}
+
+{% block prodPage %}
+
+<section class="itemContainer item" data-category="{{product.category}}" data-pk="{{product.pk}}">
+    <div class="itemImg"><img src="{{product.img}}" alt="{{product.name}}"></div>
+    <div class="itemDetails">
+        <div class="itemName">
+            <p>{{product.name}}</p>
+        </div>
+        <div class="itemDesc">
+            <p>{{product.desc}}</p>
+        </div>
+    </div>
+    <div class="itemPrice">
+        <p>{{product.price}}</p>
+    </div>
+    <div class="addToCartButton">Add To Cart</div>
+</section>
+
+<section class="relatedProduct" data-category="{{product.category}}">
+</section>
+
+{% endblock prodPage %}

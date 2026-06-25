@@ -1,0 +1,575 @@
+:root {
+    --amazon-navy: #131921;
+    --amazon-blue: #232f3e;
+    --amazon-orange: #febd69;
+    --amazon-orange-dark: #f3a847;
+    --amazon-bg: #f3f3f3;
+    --amazon-text: #0f1111;
+    --amazon-border: #33485f;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--amazon-bg);
+    color: var(--amazon-text);
+    cursor: default;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+input,
+textarea {
+    cursor: text;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 20px;
+    background: linear-gradient(180deg, var(--amazon-navy) 0%, #0f1a26 100%);
+    color: white;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(15, 17, 17, 0.18);
+    position: sticky;
+    top: 0;
+    z-index: 80;
+}
+
+.webName,
+.aiAssistantNav,
+.signIn,
+.viewProfile,
+.cartItems {
+    min-height: 42px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.webName:hover,
+.aiAssistantNav:hover,
+.signIn:hover,
+.viewProfile:hover,
+.cartItems:hover {
+    border-color: white;
+}
+
+.webNameText,
+.cartItems {
+    user-select: none;
+}
+
+.webNameText {
+    margin: 0;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    letter-spacing: 0.5px;
+}
+
+.searchBar {
+    display: flex;
+    flex: 1;
+    min-width: 260px;
+    max-width: 760px;
+    height: 42px;
+    background-color: white;
+    border-radius: 6px;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+}
+
+.searchBar form {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    margin: 0;
+}
+
+.searchBar:focus-within {
+    outline: 3px solid var(--amazon-orange-dark);
+    box-shadow: 0 0 0 3px rgba(243, 168, 71, 0.2);
+}
+
+.searchInput {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    padding: 0 14px;
+    font-size: 16px;
+    outline: none;
+}
+
+.searchInput::placeholder {
+    color: #666666;
+}
+
+.searchButton {
+    width: 52px;
+    height: 100%;
+    flex: 0 0 52px;
+    border: none;
+    background-color: var(--amazon-orange);
+    color: #111111;
+    font-size: 18px;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    user-select: none;
+}
+
+.searchButton:hover {
+    background-color: var(--amazon-orange-dark);
+}
+
+.searchButton:active {
+    transform: scale(0.94);
+}
+
+.cartItems {
+    min-width: 110px;
+    padding: 8px 14px;
+    background: linear-gradient(180deg, #2d3b4d 0%, var(--amazon-blue) 100%);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    position: relative;
+    overflow: visible;
+}
+
+.divHoverCart {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: min(520px, calc(100vw - 24px));
+    max-height: min(430px, calc(100vh - 96px));
+    padding: 26px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: transparent;
+    color: var(--amazon-text);
+    overflow: hidden;
+    z-index: 40;
+    animation: cartPopupIn 0.22s ease forwards;
+    transform-origin: top right;
+    isolation: isolate;
+}
+
+.hoverCartBody {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.divHoverCart::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, #ffffff 0%, #f7f8fa 100%);
+    border: 1px solid #d5d9d9;
+    border-radius: 14px;
+    box-shadow: 0 16px 36px rgba(15, 17, 17, 0.24);
+    z-index: 0;
+}
+
+.divHoverCart::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 22px;
+    width: 18px;
+    height: 18px;
+    background: #ffffff;
+    border-top: 1px solid #d5d9d9;
+    border-left: 1px solid #d5d9d9;
+    transform: rotate(45deg);
+    z-index: 0;
+}
+
+.divHoverCartClosing {
+    animation: cartPopupOut 0.18s ease forwards;
+    pointer-events: none;
+}
+
+.firstItemAddedPopUp {
+    width: min(360px, calc(100vw - 24px));
+    padding: 20px 52px 18px 18px;
+    position: fixed;
+    top: 86px;
+    right: 20px;
+    border: 1px solid #d5d9d9;
+    border-left: 6px solid var(--amazon-orange);
+    border-radius: 12px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    box-shadow: 0 18px 32px rgba(15, 17, 17, 0.18);
+    color: var(--amazon-text);
+    z-index: 120;
+    animation: firstItemAddedPopUpIn 0.28s ease forwards;
+    transform-origin: top right;
+}
+
+.firstItemsPopUpOutAnimation {
+    animation: firstItemAddedPopUpOut 0.22s ease forwards;
+    pointer-events: none;
+}
+
+.firstItemAddedPopUp button {
+    width: 34px;
+    height: 34px;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    border: 1px solid #d5d9d9;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f3f5 100%);
+    color: #334155;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 1px 2px rgba(15, 17, 17, 0.1);
+}
+
+.firstItemAddedPopUp button:hover {
+    background: linear-gradient(180deg, #fff6e8 0%, #ffe2b0 100%);
+    border-color: #f0c14b;
+}
+
+.firstItemAddedPopUp p {
+    margin: 0;
+    white-space: pre-line;
+    color: #1f2937;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.divHoverCart > * {
+    position: relative;
+    z-index: 1;
+}
+
+.cartHeading,
+.divCartItem {
+    display: grid;
+    grid-template-columns: minmax(150px, 1.8fr) 70px 90px 100px 38px;
+    gap: 8px;
+    align-items: center;
+}
+
+.cartHeading {
+    position: sticky;
+    top: 0;
+    padding: 2px 4px 10px;
+    background: linear-gradient(180deg, #ffffff 0%, #f7f8fa 100%);
+    border-bottom: 1px solid #e6e9ec;
+    font-size: 11px;
+    font-weight: 700;
+    color: #5f6b76;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    z-index: 1;
+}
+
+.divCartItem {
+    padding: 4px;
+    border-radius: 10px;
+    transition: background-color 0.18s ease;
+}
+
+.divCartItem:hover {
+    background-color: #f4f7fb;
+}
+
+.divName {
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.35;
+    text-align: left;
+    word-break: break-word;
+}
+
+.divQuantity,
+.div1xPrice,
+.divQtnPrice {
+    padding: 7px 8px;
+    border: 1px solid #e2e6ea;
+    border-radius: 999px;
+    background-color: #f8f9fb;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    color: #334155;
+}
+
+.divQtnPrice {
+    background: linear-gradient(180deg, #fff6e8 0%, #ffedcc 100%);
+    border-color: #f4d39e;
+    color: #9a4d00;
+}
+
+.removeItemButton,
+.emptyCartButton,
+.goToCartButton {
+    border-radius: 999px;
+    font-weight: 700;
+    transition: transform 0.15s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.removeItemButton {
+    min-width: 38px;
+    height: 38px;
+    border: 1px solid #d5d9d9;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f3f5 100%);
+    color: #2f3b47;
+    box-shadow: 0 1px 2px rgba(15, 17, 17, 0.1);
+}
+
+.removeItemButton:hover {
+    background: linear-gradient(180deg, #fff6e8 0%, #ffe2b0 100%);
+    border-color: #f0c14b;
+    transform: translateY(-1px);
+}
+
+.cartActionButtons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #e6e9ec;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #f8fafc 100%);
+}
+
+.emptyCartButton,
+.goToCartButton {
+    width: 100%;
+    min-height: 40px;
+}
+
+.emptyCartButton {
+    border: 1px solid #f0c14b;
+    background: linear-gradient(180deg, #f7dfa5 0%, #f0c14b 100%);
+    color: #111111;
+    box-shadow: 0 2px 6px rgba(17, 17, 17, 0.14);
+}
+
+.emptyCartButton:hover {
+    background: linear-gradient(180deg, #f5d78f 0%, #ecb93b 100%);
+    transform: translateY(-1px);
+}
+
+.goToCartButton {
+    border: 1px solid #b9c4d0;
+    background: linear-gradient(180deg, #ffffff 0%, #edf2f7 100%);
+    color: #1f2937;
+    box-shadow: 0 2px 6px rgba(17, 17, 17, 0.1);
+}
+
+.goToCartButton:hover {
+    background: linear-gradient(180deg, #f8fbff 0%, #dfe8f2 100%);
+    border-color: #8ea2b7;
+    transform: translateY(-1px);
+}
+
+.removeItemButton:active,
+.emptyCartButton:active,
+.goToCartButton:active {
+    transform: translateY(1px);
+}
+
+.emptyCartText {
+    padding: 18px 16px;
+    border: 1px dashed #d7dce1;
+    border-radius: 12px;
+    background-color: #fafbfc;
+    color: #5f6b76;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.hoverCartBody::-webkit-scrollbar {
+    width: 8px;
+}
+
+.hoverCartBody::-webkit-scrollbar-thumb {
+    background-color: #c4cdd5;
+    border-radius: 999px;
+}
+
+@keyframes cartPopupIn {
+    from {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes cartPopupOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+}
+
+@keyframes firstItemAddedPopUpIn {
+    from {
+        opacity: 0;
+        transform: translateY(-14px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes firstItemAddedPopUpOut {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-12px) scale(0.96);
+    }
+}
+
+.signInButton,
+.aiAssistantButton,
+.viewProfileButton {
+    display: block;
+    border: none;
+    background: none;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 0;
+    transition: color 0.2s ease, transform 0.15s ease;
+    user-select: none;
+}
+
+.signInButton:hover,
+.aiAssistantButton:hover,
+.viewProfileButton:hover {
+    color: #f7ca8f;
+}
+
+.signInButton:active,
+.aiAssistantButton:active,
+.viewProfileButton:active {
+    transform: translateY(1px);
+}
+
+.signIn,
+.aiAssistantNav,
+.viewProfile {
+    cursor: pointer;
+}
+
+.signIn:active,
+.aiAssistantNav:active,
+.viewProfile:active {
+    transform: translateY(1px);
+}
+
+.searchButton,
+.signInButton,
+.aiAssistantButton,
+.viewProfileButton {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.aiAssistantNav {
+    background: linear-gradient(180deg, #31445c 0%, #243449 100%);
+}
+
+.aiAssistantButton {
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    nav {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .searchBar {
+        order: 3;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .cartItems {
+        min-width: 96px;
+        padding: 8px 12px;
+    }
+
+    .divHoverCart {
+        right: -8px;
+        width: min(360px, calc(100vw - 20px));
+        padding: 20px 12px 12px;
+    }
+
+    .cartActionButtons {
+        grid-template-columns: 1fr;
+    }
+
+    .cartHeading,
+    .divCartItem {
+        grid-template-columns: minmax(120px, 1.6fr) 58px 76px 86px 34px;
+        gap: 6px;
+    }
+
+    .firstItemAddedPopUp {
+        top: 78px;
+        right: 16px;
+    }
+}
+
+@media (max-width: 560px) {
+    .firstItemAddedPopUp {
+        width: calc(100vw - 16px);
+        top: 74px;
+        right: 8px;
+        padding: 18px 48px 16px 16px;
+    }
+
+    .firstItemAddedPopUp p {
+        font-size: 14px;
+    }
+}

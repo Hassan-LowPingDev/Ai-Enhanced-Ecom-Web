@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/baseCss.css' %}">
+    <script src="{% static 'js/base.js' %}" defer></script>
+    {% block homeCss %}{% endblock homeCss %}
+    {% block product_page_css %}{% endblock product_page_css %}
+    {% block cartPageCss %}{% endblock cartPageCss %}
+    {% block create_account_page_css %}{% endblock create_account_page_css %}
+    {% block user_profile__page_css %}{% endblock user_profile__page_css %}
+    {% block login_page_css %}{% endblock login_page_css %}
+    {% block search_page_css %}{% endblock search_page_css %}
+    {% block ai_shopping_assistant_css %}{% endblock ai_shopping_assistant_css %}
+</head>
+<body>
+    <nav>
+        <div class="webName">
+            <p class="webNameText">My Store</p>
+        </div>
+        <div class="searchBar">
+            <form action='/search-product'>
+            <input type="text" class="searchInput" name="searchText">
+            <button class="searchButton">&#128269;</button>
+            </form>
+        </div>
+        <div class="aiAssistantNav">
+            <button class="aiAssistantButton" type="button">AI Shopping Assistant</button>
+        </div>
+        <div class="cartItems">Cart: 0</div>
+        {% if not signedIn %}
+        <div class="signIn">
+            <button class="signInButton">Sign In</button>
+        </div>
+        {% endif %}
+        {% if signedIn %}
+        <div class="viewProfile">
+            <button class="viewProfileButton">View Profile In</button>
+        </div>
+        {% endif %}
+    </nav>
+    {% block homePage %}{% endblock homePage %}
+    {% block prodPage %}{% endblock prodPage %}
+    {% block cartPage %}{% endblock cartPage %}
+    {% block create_account_page %}{% endblock create_account_page %}
+    {% block user_profile_page %}{% endblock user_profile_page %}
+    {% block login_page %}{% endblock login_page %}
+    {% block search_page %}{% endblock search_page %}
+    {% block ai_shopping_assistant %}{% endblock ai_shopping_assistant %}
+
+</body>
+</html>

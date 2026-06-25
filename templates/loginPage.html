@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block login_page_css %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/loginPage.css' %}">
+<script src="{% static 'js/loginPage.js' %}" defer></script>
+{% endblock login_page_css %}
+
+{% block login_page %}
+
+<div class="container">
+    <div class="heading">ENTER YOUR DETAILS</div>
+    <div class="dataInputs">
+        <div class="emailInput">
+            <label>Email:
+                <input type="text">
+            </label>
+        </div>
+        <div class="passwordInput">
+            <label>Password:
+                <input type="password">
+            </label>
+        </div>
+        <div class="signInLogInPageContainer">
+            <button>SIGN IN</button>
+        </div>
+    </div>
+    <div class="createAccount">
+        <a href="/create-account">dont have account, click to create.</a>
+    </div>
+</div>
+<input class="page_url" type='hidden' data-page_url="{{page_url}}">
+{% endblock login_page %}

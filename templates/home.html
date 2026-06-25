@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block homeCss %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/homeCss.css' %}">
+<script src="{% static 'js/homeJs.js' %}" defer></script>
+{% endblock homeCss %}
+
+{% block homePage %}
+
+<div class="topBanner">
+    <p>Special Discounted Items !</p>
+    <p>Hurry Up Don't Miss Offer !</p>
+</div>
+
+{% for category, items in products.items %}
+<div class="categorySection">
+    <div class="categoryBar">{{category}}</div>
+    <div class="itemSliderBox">
+        <button class="itemSliderButton itemSlideLeftButton" type="button" data-category="{{category}}">&#8249;</button>
+        <div class="itemSlide {{category}}-Slide">
+            {% for item in items %}
+            <div class="item" data-category="{{category}}" data-pk="{{item.pk}}">
+                <div class="itemImg"><img src="{{ item.img }}" alt="{{ item.name }}"></div>
+                <div class="itemDetails">
+                    <div class="itemName">
+                        <p>{{item.name}}</p>
+                    </div>
+                    <div class="itemDesc">
+                        <p>{{item.desc}}</p>
+                    </div>
+                </div>
+                <div class="itemPrice">
+                    <p>{{item.price}}</p>
+                </div>
+                <div class="addToCartButton">Add To Cart</div>
+            </div>
+            {% endfor %}
+        </div>
+        <button class="itemSliderButton itemSlideRightButton" type="button"
+            data-category="{{category}}">&#8250;</button>
+    </div>
+</div>
+{% endfor %}
+
+{% endblock homePage %}

@@ -1,0 +1,1102 @@
+[
+{
+  "model": "ecom_app.products",
+  "pk": 1,
+  "fields": {
+    "name": "iPhone 14 0",
+    "category": "electronics",
+    "desc": "Apple smartphone with A15 Bionic chip",
+    "price": "999.00",
+    "img": "https://placehold.co/900x700/0f172a/e2e8f0.png?text=iPhone+14+0+0"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 2,
+  "fields": {
+    "name": "Samsung Galaxy S23 1",
+    "category": "electronics",
+    "desc": "Flagship Android smartphone",
+    "price": "899.00",
+    "img": "https://placehold.co/900x700/0f172a/e2e8f0.png?text=Samsung+Galaxy+S23+1+1"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 3,
+  "fields": {
+    "name": "MacBook Air M2 2",
+    "category": "electronics",
+    "desc": "Lightweight Apple laptop",
+    "price": "1200.00",
+    "img": "https://placehold.co/900x700/0f172a/e2e8f0.png?text=MacBook+Air+M2+2+2"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 4,
+  "fields": {
+    "name": "Dell XPS 13 3",
+    "category": "electronics",
+    "desc": "Premium Windows ultrabook",
+    "price": "1100.00",
+    "img": "https://placehold.co/900x700/0f172a/e2e8f0.png?text=Dell+XPS+13+3+3"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 5,
+  "fields": {
+    "name": "Sony WH-1000XM5 4",
+    "category": "electronics",
+    "desc": "Noise cancelling headphones",
+    "price": "350.00",
+    "img": "https://placehold.co/900x700/0f172a/e2e8f0.png?text=Sony+WH-1000XM5+4+4"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 6,
+  "fields": {
+    "name": "AirPods Pro 2 5",
+    "category": "electronics",
+    "desc": "Apple wireless earbuds",
+    "price": "249.00",
+    "img": "https://placehold.co/900x700/0f172a/e2e8f0.png?text=AirPods+Pro+2+5+5"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 7,
+  "fields": {
+    "name": "Canon EOS R10 6",
+    "category": "electronics",
+    "desc": "Mirrorless camera for photography",
+    "price": "980.00",
+    "img": "https://placehold.co/900x700/0f172a/e2e8f0.png?text=Canon+EOS+R10+6+6"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 8,
+  "fields": {
+    "name": "Logitech MX Master 3S 7",
+    "category": "electronics",
+    "desc": "Advanced wireless mouse",
+    "price": "99.00",
+    "img": "https://placehold.co/900x700/0f172a/e2e8f0.png?text=Logitech+MX+Master+3S+7+7"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 9,
+  "fields": {
+    "name": "iPad Air 8",
+    "category": "electronics",
+    "desc": "Apple tablet for productivity",
+    "price": "599.00",
+    "img": "https://placehold.co/900x700/0f172a/e2e8f0.png?text=iPad+Air+8+8"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 10,
+  "fields": {
+    "name": "Apple Watch Series 9 9",
+    "category": "electronics",
+    "desc": "Smartwatch with health tracking",
+    "price": "399.00",
+    "img": "https://placehold.co/900x700/0f172a/e2e8f0.png?text=Apple+Watch+Series+9+9+9"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 11,
+  "fields": {
+    "name": "Nike Air Force 1 10",
+    "category": "fashion",
+    "desc": "Classic white sneakers",
+    "price": "120.00",
+    "img": "https://placehold.co/900x700/7c2d12/ffedd5.png?text=Nike+Air+Force+1+10+10"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 12,
+  "fields": {
+    "name": "Adidas Ultraboost 11",
+    "category": "fashion",
+    "desc": "Running shoes with comfort sole",
+    "price": "180.00",
+    "img": "https://placehold.co/900x700/7c2d12/ffedd5.png?text=Adidas+Ultraboost+11+11"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 13,
+  "fields": {
+    "name": "Levi's 501 Jeans 12",
+    "category": "fashion",
+    "desc": "Classic straight fit denim",
+    "price": "70.00",
+    "img": "https://placehold.co/900x700/7c2d12/ffedd5.png?text=Levi%27s+501+Jeans+12+12"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 14,
+  "fields": {
+    "name": "H&M Hoodie 13",
+    "category": "fashion",
+    "desc": "Comfortable cotton hoodie",
+    "price": "35.00",
+    "img": "https://placehold.co/900x700/7c2d12/ffedd5.png?text=H%26M+Hoodie+13+13"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 15,
+  "fields": {
+    "name": "Zara Jacket 14",
+    "category": "fashion",
+    "desc": "Stylish winter jacket",
+    "price": "90.00",
+    "img": "https://placehold.co/900x700/7c2d12/ffedd5.png?text=Zara+Jacket+14+14"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 16,
+  "fields": {
+    "name": "Puma T-Shirt 15",
+    "category": "fashion",
+    "desc": "Casual sports t-shirt",
+    "price": "25.00",
+    "img": "https://placehold.co/900x700/7c2d12/ffedd5.png?text=Puma+T-Shirt+15+15"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 17,
+  "fields": {
+    "name": "Gucci Belt 16",
+    "category": "fashion",
+    "desc": "Luxury leather belt",
+    "price": "450.00",
+    "img": "https://placehold.co/900x700/7c2d12/ffedd5.png?text=Gucci+Belt+16+16"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 18,
+  "fields": {
+    "name": "Ray-Ban Sunglasses 17",
+    "category": "fashion",
+    "desc": "UV protection sunglasses",
+    "price": "150.00",
+    "img": "https://placehold.co/900x700/7c2d12/ffedd5.png?text=Ray-Ban+Sunglasses+17+17"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 19,
+  "fields": {
+    "name": "Rolex Watch (Replica) 18",
+    "category": "fashion",
+    "desc": "Luxury style wristwatch",
+    "price": "300.00",
+    "img": "https://placehold.co/900x700/7c2d12/ffedd5.png?text=Rolex+Watch+%28Replica%29+18+18"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 20,
+  "fields": {
+    "name": "Nike Tracksuit 19",
+    "category": "fashion",
+    "desc": "Sportswear set",
+    "price": "110.00",
+    "img": "https://placehold.co/900x700/7c2d12/ffedd5.png?text=Nike+Tracksuit+19+19"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 21,
+  "fields": {
+    "name": "Non-stick Pan Set 20",
+    "category": "home_kitchen",
+    "desc": "Cookware set for kitchen",
+    "price": "60.00",
+    "img": "https://placehold.co/900x700/1f2937/f3f4f6.png?text=Non-stick+Pan+Set+20+20"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 22,
+  "fields": {
+    "name": "Philips Air Fryer 21",
+    "category": "home_kitchen",
+    "desc": "Healthy cooking appliance",
+    "price": "120.00",
+    "img": "https://placehold.co/900x700/1f2937/f3f4f6.png?text=Philips+Air+Fryer+21+21"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 23,
+  "fields": {
+    "name": "Dyson Vacuum Cleaner 22",
+    "category": "home_kitchen",
+    "desc": "Powerful cleaning device",
+    "price": "450.00",
+    "img": "https://placehold.co/900x700/1f2937/f3f4f6.png?text=Dyson+Vacuum+Cleaner+22+22"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 24,
+  "fields": {
+    "name": "Wooden Dining Table 23",
+    "category": "home_kitchen",
+    "desc": "6-seater dining table",
+    "price": "600.00",
+    "img": "https://placehold.co/900x700/1f2937/f3f4f6.png?text=Wooden+Dining+Table+23+23"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 25,
+  "fields": {
+    "name": "Coffee Maker 24",
+    "category": "home_kitchen",
+    "desc": "Automatic espresso machine",
+    "price": "200.00",
+    "img": "https://placehold.co/900x700/1f2937/f3f4f6.png?text=Coffee+Maker+24+24"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 26,
+  "fields": {
+    "name": "Blender Machine 25",
+    "category": "home_kitchen",
+    "desc": "Smoothie blender",
+    "price": "80.00",
+    "img": "https://placehold.co/900x700/1f2937/f3f4f6.png?text=Blender+Machine+25+25"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 27,
+  "fields": {
+    "name": "LED Table Lamp 26",
+    "category": "home_kitchen",
+    "desc": "Modern desk lighting",
+    "price": "25.00",
+    "img": "https://placehold.co/900x700/1f2937/f3f4f6.png?text=LED+Table+Lamp+26+26"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 28,
+  "fields": {
+    "name": "Wall Clock 27",
+    "category": "home_kitchen",
+    "desc": "Minimalist wall clock",
+    "price": "30.00",
+    "img": "https://placehold.co/900x700/1f2937/f3f4f6.png?text=Wall+Clock+27+27"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 29,
+  "fields": {
+    "name": "Microwave Oven 28",
+    "category": "home_kitchen",
+    "desc": "Quick heating appliance",
+    "price": "150.00",
+    "img": "https://placehold.co/900x700/1f2937/f3f4f6.png?text=Microwave+Oven+28+28"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 30,
+  "fields": {
+    "name": "Rice Cooker 29",
+    "category": "home_kitchen",
+    "desc": "Automatic rice cooking pot",
+    "price": "70.00",
+    "img": "https://placehold.co/900x700/1f2937/f3f4f6.png?text=Rice+Cooker+29+29"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 31,
+  "fields": {
+    "name": "L'Oreal Face Cream 30",
+    "category": "beauty_health",
+    "desc": "Hydrating skincare cream",
+    "price": "25.00",
+    "img": "https://placehold.co/900x700/831843/fce7f3.png?text=L%27Oreal+Face+Cream+30+30"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 32,
+  "fields": {
+    "name": "Nivea Lotion 31",
+    "category": "beauty_health",
+    "desc": "Skin moisturizing lotion",
+    "price": "15.00",
+    "img": "https://placehold.co/900x700/831843/fce7f3.png?text=Nivea+Lotion+31+31"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 33,
+  "fields": {
+    "name": "Maybelline Foundation 32",
+    "category": "beauty_health",
+    "desc": "Makeup foundation",
+    "price": "20.00",
+    "img": "https://placehold.co/900x700/831843/fce7f3.png?text=Maybelline+Foundation+32+32"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 34,
+  "fields": {
+    "name": "Dove Shampoo 33",
+    "category": "beauty_health",
+    "desc": "Hair care shampoo",
+    "price": "10.00",
+    "img": "https://placehold.co/900x700/831843/fce7f3.png?text=Dove+Shampoo+33+33"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 35,
+  "fields": {
+    "name": "Oral-B Toothbrush 34",
+    "category": "beauty_health",
+    "desc": "Electric toothbrush",
+    "price": "40.00",
+    "img": "https://placehold.co/900x700/831843/fce7f3.png?text=Oral-B+Toothbrush+34+34"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 36,
+  "fields": {
+    "name": "Perfume Set 35",
+    "category": "beauty_health",
+    "desc": "Luxury fragrance set",
+    "price": "60.00",
+    "img": "https://placehold.co/900x700/831843/fce7f3.png?text=Perfume+Set+35+35"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 37,
+  "fields": {
+    "name": "Hair Dryer 36",
+    "category": "beauty_health",
+    "desc": "Fast drying hair tool",
+    "price": "35.00",
+    "img": "https://placehold.co/900x700/831843/fce7f3.png?text=Hair+Dryer+36+36"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 38,
+  "fields": {
+    "name": "Beard Trimmer 37",
+    "category": "beauty_health",
+    "desc": "Electric grooming kit",
+    "price": "45.00",
+    "img": "https://placehold.co/900x700/831843/fce7f3.png?text=Beard+Trimmer+37+37"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 39,
+  "fields": {
+    "name": "Face Mask Pack 38",
+    "category": "beauty_health",
+    "desc": "Skincare mask set",
+    "price": "18.00",
+    "img": "https://placehold.co/900x700/831843/fce7f3.png?text=Face+Mask+Pack+38+38"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 40,
+  "fields": {
+    "name": "Lipstick Kit 39",
+    "category": "beauty_health",
+    "desc": "Makeup lip color set",
+    "price": "22.00",
+    "img": "https://placehold.co/900x700/831843/fce7f3.png?text=Lipstick+Kit+39+39"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 41,
+  "fields": {
+    "name": "Football 40",
+    "category": "sports_outdoor",
+    "desc": "FIFA approved football",
+    "price": "25.00",
+    "img": "https://placehold.co/900x700/14532d/dcfce7.png?text=Football+40+40"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 42,
+  "fields": {
+    "name": "Cricket Bat 41",
+    "category": "sports_outdoor",
+    "desc": "English willow bat",
+    "price": "80.00",
+    "img": "https://placehold.co/900x700/14532d/dcfce7.png?text=Cricket+Bat+41+41"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 43,
+  "fields": {
+    "name": "Yoga Mat 42",
+    "category": "sports_outdoor",
+    "desc": "Non-slip exercise mat",
+    "price": "20.00",
+    "img": "https://placehold.co/900x700/14532d/dcfce7.png?text=Yoga+Mat+42+42"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 44,
+  "fields": {
+    "name": "Dumbbell Set 43",
+    "category": "sports_outdoor",
+    "desc": "Home workout weights",
+    "price": "100.00",
+    "img": "https://placehold.co/900x700/14532d/dcfce7.png?text=Dumbbell+Set+43+43"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 45,
+  "fields": {
+    "name": "Tennis Racket 44",
+    "category": "sports_outdoor",
+    "desc": "Professional racket",
+    "price": "70.00",
+    "img": "https://placehold.co/900x700/14532d/dcfce7.png?text=Tennis+Racket+44+44"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 46,
+  "fields": {
+    "name": "Python Programming Book 45",
+    "category": "books_stationery",
+    "desc": "Learn Python from basics",
+    "price": "30.00",
+    "img": "https://placehold.co/900x700/1d4ed8/dbeafe.png?text=Python+Programming+Book+45+45"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 47,
+  "fields": {
+    "name": "Django for Beginners 46",
+    "category": "books_stationery",
+    "desc": "Web development guide",
+    "price": "28.00",
+    "img": "https://placehold.co/900x700/1d4ed8/dbeafe.png?text=Django+for+Beginners+46+46"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 48,
+  "fields": {
+    "name": "Notebook Set 47",
+    "category": "books_stationery",
+    "desc": "Stationery notebook pack",
+    "price": "10.00",
+    "img": "https://placehold.co/900x700/1d4ed8/dbeafe.png?text=Notebook+Set+47+47"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 49,
+  "fields": {
+    "name": "Pen Set 48",
+    "category": "books_stationery",
+    "desc": "Writing pen collection",
+    "price": "5.00",
+    "img": "https://placehold.co/900x700/1d4ed8/dbeafe.png?text=Pen+Set+48+48"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 50,
+  "fields": {
+    "name": "iPhone 14 49",
+    "category": "electronics",
+    "desc": "Apple smartphone with A15 Bionic chip",
+    "price": "999.00",
+    "img": "https://placehold.co/900x700/0f172a/e2e8f0.png?text=iPhone+14+49+49"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 51,
+  "fields": {
+    "name": "Samsung Galaxy S23 50",
+    "category": "electronics",
+    "desc": "Flagship Android smartphone",
+    "price": "899.00",
+    "img": "https://placehold.co/900x700/0f172a/e2e8f0.png?text=Samsung+Galaxy+S23+50+50"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 52,
+  "fields": {
+    "name": "MacBook Air M2 51",
+    "category": "electronics",
+    "desc": "Lightweight Apple laptop",
+    "price": "1200.00",
+    "img": "https://placehold.co/900x700/0f172a/e2e8f0.png?text=MacBook+Air+M2+51+51"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 53,
+  "fields": {
+    "name": "Dell XPS 13 52",
+    "category": "electronics",
+    "desc": "Premium Windows ultrabook",
+    "price": "1100.00",
+    "img": "https://placehold.co/900x700/0f172a/e2e8f0.png?text=Dell+XPS+13+52+52"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 54,
+  "fields": {
+    "name": "Sony WH-1000XM5 53",
+    "category": "electronics",
+    "desc": "Noise cancelling headphones",
+    "price": "350.00",
+    "img": "https://placehold.co/900x700/0f172a/e2e8f0.png?text=Sony+WH-1000XM5+53+53"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 55,
+  "fields": {
+    "name": "AirPods Pro 2 54",
+    "category": "electronics",
+    "desc": "Apple wireless earbuds",
+    "price": "249.00",
+    "img": "https://placehold.co/900x700/0f172a/e2e8f0.png?text=AirPods+Pro+2+54+54"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 56,
+  "fields": {
+    "name": "Canon EOS R10 55",
+    "category": "electronics",
+    "desc": "Mirrorless camera for photography",
+    "price": "980.00",
+    "img": "https://placehold.co/900x700/0f172a/e2e8f0.png?text=Canon+EOS+R10+55+55"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 57,
+  "fields": {
+    "name": "Logitech MX Master 3S 56",
+    "category": "electronics",
+    "desc": "Advanced wireless mouse",
+    "price": "99.00",
+    "img": "https://placehold.co/900x700/0f172a/e2e8f0.png?text=Logitech+MX+Master+3S+56+56"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 58,
+  "fields": {
+    "name": "iPad Air 57",
+    "category": "electronics",
+    "desc": "Apple tablet for productivity",
+    "price": "599.00",
+    "img": "https://placehold.co/900x700/0f172a/e2e8f0.png?text=iPad+Air+57+57"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 59,
+  "fields": {
+    "name": "Apple Watch Series 9 58",
+    "category": "electronics",
+    "desc": "Smartwatch with health tracking",
+    "price": "399.00",
+    "img": "https://placehold.co/900x700/0f172a/e2e8f0.png?text=Apple+Watch+Series+9+58+58"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 60,
+  "fields": {
+    "name": "Nike Air Force 1 59",
+    "category": "fashion",
+    "desc": "Classic white sneakers",
+    "price": "120.00",
+    "img": "https://placehold.co/900x700/7c2d12/ffedd5.png?text=Nike+Air+Force+1+59+59"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 61,
+  "fields": {
+    "name": "Adidas Ultraboost 60",
+    "category": "fashion",
+    "desc": "Running shoes with comfort sole",
+    "price": "180.00",
+    "img": "https://placehold.co/900x700/7c2d12/ffedd5.png?text=Adidas+Ultraboost+60+60"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 62,
+  "fields": {
+    "name": "Levi's 501 Jeans 61",
+    "category": "fashion",
+    "desc": "Classic straight fit denim",
+    "price": "70.00",
+    "img": "https://placehold.co/900x700/7c2d12/ffedd5.png?text=Levi%27s+501+Jeans+61+61"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 63,
+  "fields": {
+    "name": "H&M Hoodie 62",
+    "category": "fashion",
+    "desc": "Comfortable cotton hoodie",
+    "price": "35.00",
+    "img": "https://placehold.co/900x700/7c2d12/ffedd5.png?text=H%26M+Hoodie+62+62"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 64,
+  "fields": {
+    "name": "Zara Jacket 63",
+    "category": "fashion",
+    "desc": "Stylish winter jacket",
+    "price": "90.00",
+    "img": "https://placehold.co/900x700/7c2d12/ffedd5.png?text=Zara+Jacket+63+63"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 65,
+  "fields": {
+    "name": "Puma T-Shirt 64",
+    "category": "fashion",
+    "desc": "Casual sports t-shirt",
+    "price": "25.00",
+    "img": "https://placehold.co/900x700/7c2d12/ffedd5.png?text=Puma+T-Shirt+64+64"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 66,
+  "fields": {
+    "name": "Gucci Belt 65",
+    "category": "fashion",
+    "desc": "Luxury leather belt",
+    "price": "450.00",
+    "img": "https://placehold.co/900x700/7c2d12/ffedd5.png?text=Gucci+Belt+65+65"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 67,
+  "fields": {
+    "name": "Ray-Ban Sunglasses 66",
+    "category": "fashion",
+    "desc": "UV protection sunglasses",
+    "price": "150.00",
+    "img": "https://placehold.co/900x700/7c2d12/ffedd5.png?text=Ray-Ban+Sunglasses+66+66"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 68,
+  "fields": {
+    "name": "Rolex Watch (Replica) 67",
+    "category": "fashion",
+    "desc": "Luxury style wristwatch",
+    "price": "300.00",
+    "img": "https://placehold.co/900x700/7c2d12/ffedd5.png?text=Rolex+Watch+%28Replica%29+67+67"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 69,
+  "fields": {
+    "name": "Nike Tracksuit 68",
+    "category": "fashion",
+    "desc": "Sportswear set",
+    "price": "110.00",
+    "img": "https://placehold.co/900x700/7c2d12/ffedd5.png?text=Nike+Tracksuit+68+68"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 70,
+  "fields": {
+    "name": "Non-stick Pan Set 69",
+    "category": "home_kitchen",
+    "desc": "Cookware set for kitchen",
+    "price": "60.00",
+    "img": "https://placehold.co/900x700/1f2937/f3f4f6.png?text=Non-stick+Pan+Set+69+69"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 71,
+  "fields": {
+    "name": "Philips Air Fryer 70",
+    "category": "home_kitchen",
+    "desc": "Healthy cooking appliance",
+    "price": "120.00",
+    "img": "https://placehold.co/900x700/1f2937/f3f4f6.png?text=Philips+Air+Fryer+70+70"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 72,
+  "fields": {
+    "name": "Dyson Vacuum Cleaner 71",
+    "category": "home_kitchen",
+    "desc": "Powerful cleaning device",
+    "price": "450.00",
+    "img": "https://placehold.co/900x700/1f2937/f3f4f6.png?text=Dyson+Vacuum+Cleaner+71+71"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 73,
+  "fields": {
+    "name": "Wooden Dining Table 72",
+    "category": "home_kitchen",
+    "desc": "6-seater dining table",
+    "price": "600.00",
+    "img": "https://placehold.co/900x700/1f2937/f3f4f6.png?text=Wooden+Dining+Table+72+72"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 74,
+  "fields": {
+    "name": "Coffee Maker 73",
+    "category": "home_kitchen",
+    "desc": "Automatic espresso machine",
+    "price": "200.00",
+    "img": "https://placehold.co/900x700/1f2937/f3f4f6.png?text=Coffee+Maker+73+73"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 75,
+  "fields": {
+    "name": "Blender Machine 74",
+    "category": "home_kitchen",
+    "desc": "Smoothie blender",
+    "price": "80.00",
+    "img": "https://placehold.co/900x700/1f2937/f3f4f6.png?text=Blender+Machine+74+74"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 76,
+  "fields": {
+    "name": "LED Table Lamp 75",
+    "category": "home_kitchen",
+    "desc": "Modern desk lighting",
+    "price": "25.00",
+    "img": "https://placehold.co/900x700/1f2937/f3f4f6.png?text=LED+Table+Lamp+75+75"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 77,
+  "fields": {
+    "name": "Wall Clock 76",
+    "category": "home_kitchen",
+    "desc": "Minimalist wall clock",
+    "price": "30.00",
+    "img": "https://placehold.co/900x700/1f2937/f3f4f6.png?text=Wall+Clock+76+76"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 78,
+  "fields": {
+    "name": "Microwave Oven 77",
+    "category": "home_kitchen",
+    "desc": "Quick heating appliance",
+    "price": "150.00",
+    "img": "https://placehold.co/900x700/1f2937/f3f4f6.png?text=Microwave+Oven+77+77"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 79,
+  "fields": {
+    "name": "Rice Cooker 78",
+    "category": "home_kitchen",
+    "desc": "Automatic rice cooking pot",
+    "price": "70.00",
+    "img": "https://placehold.co/900x700/1f2937/f3f4f6.png?text=Rice+Cooker+78+78"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 80,
+  "fields": {
+    "name": "L'Oreal Face Cream 79",
+    "category": "beauty_health",
+    "desc": "Hydrating skincare cream",
+    "price": "25.00",
+    "img": "https://placehold.co/900x700/831843/fce7f3.png?text=L%27Oreal+Face+Cream+79+79"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 81,
+  "fields": {
+    "name": "Nivea Lotion 80",
+    "category": "beauty_health",
+    "desc": "Skin moisturizing lotion",
+    "price": "15.00",
+    "img": "https://placehold.co/900x700/831843/fce7f3.png?text=Nivea+Lotion+80+80"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 82,
+  "fields": {
+    "name": "Maybelline Foundation 81",
+    "category": "beauty_health",
+    "desc": "Makeup foundation",
+    "price": "20.00",
+    "img": "https://placehold.co/900x700/831843/fce7f3.png?text=Maybelline+Foundation+81+81"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 83,
+  "fields": {
+    "name": "Dove Shampoo 82",
+    "category": "beauty_health",
+    "desc": "Hair care shampoo",
+    "price": "10.00",
+    "img": "https://placehold.co/900x700/831843/fce7f3.png?text=Dove+Shampoo+82+82"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 84,
+  "fields": {
+    "name": "Oral-B Toothbrush 83",
+    "category": "beauty_health",
+    "desc": "Electric toothbrush",
+    "price": "40.00",
+    "img": "https://placehold.co/900x700/831843/fce7f3.png?text=Oral-B+Toothbrush+83+83"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 85,
+  "fields": {
+    "name": "Perfume Set 84",
+    "category": "beauty_health",
+    "desc": "Luxury fragrance set",
+    "price": "60.00",
+    "img": "https://placehold.co/900x700/831843/fce7f3.png?text=Perfume+Set+84+84"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 86,
+  "fields": {
+    "name": "Hair Dryer 85",
+    "category": "beauty_health",
+    "desc": "Fast drying hair tool",
+    "price": "35.00",
+    "img": "https://placehold.co/900x700/831843/fce7f3.png?text=Hair+Dryer+85+85"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 87,
+  "fields": {
+    "name": "Beard Trimmer 86",
+    "category": "beauty_health",
+    "desc": "Electric grooming kit",
+    "price": "45.00",
+    "img": "https://placehold.co/900x700/831843/fce7f3.png?text=Beard+Trimmer+86+86"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 88,
+  "fields": {
+    "name": "Face Mask Pack 87",
+    "category": "beauty_health",
+    "desc": "Skincare mask set",
+    "price": "18.00",
+    "img": "https://placehold.co/900x700/831843/fce7f3.png?text=Face+Mask+Pack+87+87"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 89,
+  "fields": {
+    "name": "Lipstick Kit 88",
+    "category": "beauty_health",
+    "desc": "Makeup lip color set",
+    "price": "22.00",
+    "img": "https://placehold.co/900x700/831843/fce7f3.png?text=Lipstick+Kit+88+88"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 90,
+  "fields": {
+    "name": "Football 89",
+    "category": "sports_outdoor",
+    "desc": "FIFA approved football",
+    "price": "25.00",
+    "img": "https://placehold.co/900x700/14532d/dcfce7.png?text=Football+89+89"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 91,
+  "fields": {
+    "name": "Cricket Bat 90",
+    "category": "sports_outdoor",
+    "desc": "English willow bat",
+    "price": "80.00",
+    "img": "https://placehold.co/900x700/14532d/dcfce7.png?text=Cricket+Bat+90+90"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 92,
+  "fields": {
+    "name": "Yoga Mat 91",
+    "category": "sports_outdoor",
+    "desc": "Non-slip exercise mat",
+    "price": "20.00",
+    "img": "https://placehold.co/900x700/14532d/dcfce7.png?text=Yoga+Mat+91+91"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 93,
+  "fields": {
+    "name": "Dumbbell Set 92",
+    "category": "sports_outdoor",
+    "desc": "Home workout weights",
+    "price": "100.00",
+    "img": "https://placehold.co/900x700/14532d/dcfce7.png?text=Dumbbell+Set+92+92"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 94,
+  "fields": {
+    "name": "Tennis Racket 93",
+    "category": "sports_outdoor",
+    "desc": "Professional racket",
+    "price": "70.00",
+    "img": "https://placehold.co/900x700/14532d/dcfce7.png?text=Tennis+Racket+93+93"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 95,
+  "fields": {
+    "name": "Python Programming Book 94",
+    "category": "books_stationery",
+    "desc": "Learn Python from basics",
+    "price": "30.00",
+    "img": "https://placehold.co/900x700/1d4ed8/dbeafe.png?text=Python+Programming+Book+94+94"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 96,
+  "fields": {
+    "name": "Django for Beginners 95",
+    "category": "books_stationery",
+    "desc": "Web development guide",
+    "price": "28.00",
+    "img": "https://placehold.co/900x700/1d4ed8/dbeafe.png?text=Django+for+Beginners+95+95"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 97,
+  "fields": {
+    "name": "Notebook Set 96",
+    "category": "books_stationery",
+    "desc": "Stationery notebook pack",
+    "price": "10.00",
+    "img": "https://placehold.co/900x700/1d4ed8/dbeafe.png?text=Notebook+Set+96+96"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 98,
+  "fields": {
+    "name": "Pen Set 97",
+    "category": "books_stationery",
+    "desc": "Writing pen collection",
+    "price": "5.00",
+    "img": "https://placehold.co/900x700/1d4ed8/dbeafe.png?text=Pen+Set+97+97"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 99,
+  "fields": {
+    "name": "iPhone 14 98",
+    "category": "electronics",
+    "desc": "Apple smartphone with A15 Bionic chip",
+    "price": "999.00",
+    "img": "https://placehold.co/900x700/0f172a/e2e8f0.png?text=iPhone+14+98+98"
+  }
+},
+{
+  "model": "ecom_app.products",
+  "pk": 100,
+  "fields": {
+    "name": "Samsung Galaxy S23 99",
+    "category": "electronics",
+    "desc": "Flagship Android smartphone",
+    "price": "899.00",
+    "img": "https://placehold.co/900x700/0f172a/e2e8f0.png?text=Samsung+Galaxy+S23+99+99"
+  }
+}
+]

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block user_profile__page_css %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/user_profile_page.css' %}">
+<script src="{% static 'js/user_profile_page.js' %}" defer></script>
+{% endblock user_profile__page_css %}
+
+{% block user_profile_page %}
+
+<div class="container">
+    <div class="profileSection">
+        <div class="profileInfoDiv">
+            <div class="profileImgDiv">
+                <img src="https://placehold.co/500x500/0f172a/e2e8f0.png?text={{userName}}" class="profileImg">
+            </div>
+            <div class="userInfo">
+                <div class="userName">{{userName}}</div>
+                <div class="userEmail">{{userEmail}}</div>
+            </div>
+        </div>
+    </div>
+    <div class="dataSection">
+        <div class="tabsName">
+            <div class="infoOptions">
+                <div class="personalInfoOption buttonClicked" data-data-container-name="personalInfo">Personal Info</div>
+                <div class="currentOrdersOption" data-data-container-name="currentOrders">Current Orders</div>
+                <div class="orderHsitoryOption" data-data-container-name="orderHsitory">Order History</div>
+            </div>
+            <div class="logOutDiv">
+                <button class="logout">Log Out</button>
+            </div>
+        </div>
+        <div class="infoContainer">
+            <div class="personalInfo">
+                <div class="userName">Username: {{userName}}</div>
+                <div class="dates">
+                    <div class="dateJoined">Date_Joined: {{dateJoined}}</div>
+                    <div class="lastlogin">Last_Login: {{lastLogin}}</div>
+                </div>
+                <div class="privateData">
+                    <div class="privateDataHeading">Personal Data</div>
+                    <div class="userEmail">Email: {{userEmail}}</div>
+                    <div class="userPassword">Password: ********<br><div>(TAB TO CHANGE YOUR PASSWORD)</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock user_profile_page %}

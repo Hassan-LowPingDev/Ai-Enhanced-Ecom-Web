@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block search_page_css %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/search_page.css' %}">
+<script src="{% static 'js/search_page.js' %}" defer></script>
+{% endblock search_page_css %}
+
+{% block search_page %}
+<div class="searchedProducts" data-keywords="{{keywords}}">
+    {% for product in products %}
+    <div class="item" data-category="{{category}}" data-pk="{{product.pk}}">
+        <div class="itemImg"><img src="{{ product.img }}" alt="{{ product.name }}"></div>
+        <div class="itemDetails">
+            <div class="itemName">
+                <p>{{product.name}}</p>
+            </div>
+            <div class="itemDesc">
+                <p>{{product.desc}}</p>
+            </div>
+        </div>
+        <div class="itemPrice">
+            <p>{{product.price}}</p>
+        </div>
+        <div class="addToCartButton">Add To Cart</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock search_page %}

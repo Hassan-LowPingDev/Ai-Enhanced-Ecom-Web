@@ -1,0 +1,301 @@
+body {
+    background: linear-gradient(to bottom, var(--amazon-blue) 0, var(--amazon-blue) 180px, var(--amazon-bg) 180px, var(--amazon-bg) 100%);
+}
+
+.assistantPage {
+    width: calc(100% - 48px);
+    max-width: 1180px;
+    margin: 24px auto 40px;
+    display: grid;
+    grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.assistantSearchBox,
+.assistantResultsBox {
+    border: 1px solid #d5d9d9;
+    border-radius: 8px;
+    background-color: #ffffff;
+    box-shadow: 0 3px 12px rgba(15, 17, 17, 0.1);
+}
+
+.assistantSearchBox {
+    padding: 22px;
+    position: sticky;
+    top: 82px;
+}
+
+.assistantHeading {
+    margin-bottom: 18px;
+}
+
+.assistantSmallText {
+    margin: 0 0 6px;
+    color: #007185;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.assistantHeading h1,
+.assistantResultsTop h2 {
+    margin: 0;
+    color: #0f1111;
+}
+
+.assistantHeading h1 {
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+.assistantHeading p:last-child {
+    margin: 10px 0 0;
+    color: #565959;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.assistantForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.assistantForm label {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.assistantForm textarea {
+    width: 100%;
+    min-height: 150px;
+    resize: vertical;
+    padding: 12px;
+    border: 1px solid #a6a6a6;
+    border-radius: 6px;
+    color: #0f1111;
+    font-size: 15px;
+    line-height: 1.5;
+    outline: none;
+}
+
+.assistantForm textarea:focus {
+    border-color: var(--amazon-orange-dark);
+    box-shadow: 0 0 0 3px rgba(243, 168, 71, 0.2);
+}
+
+.assistantExamples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.descriptionExample {
+    min-height: 34px;
+    padding: 7px 12px;
+    border: 1px solid #d5d9d9;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffffff 0%, #f6f7f9 100%);
+    color: #37475a;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.descriptionExample:hover {
+    border-color: #8ea2b7;
+    background: linear-gradient(180deg, #fff6e8 0%, #ffe2b0 100%);
+}
+
+.assistantSubmitButton {
+    min-height: 42px;
+    border: 1px solid #f0c14b;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #f7dfa5 0%, #f0c14b 100%);
+    color: #111111;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(17, 17, 17, 0.14);
+}
+
+.assistantSubmitButton:hover {
+    background: linear-gradient(180deg, #f5d78f 0%, #ecb93b 100%);
+}
+
+.assistantSubmitButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.assistantResultsBox {
+    min-height: 520px;
+    padding: 18px;
+}
+
+.assistantResultsTop {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: start;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e7e7e7;
+}
+
+.assistantResultsTop h2 {
+    font-size: 24px;
+}
+
+.assistantStatus {
+    max-width: 260px;
+    margin: 0;
+    color: #565959;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: right;
+}
+
+.assistantProductList {
+    display: grid;
+    gap: 12px;
+    padding-top: 14px;
+}
+
+.assistantProductCard {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr) 140px;
+    gap: 14px;
+    align-items: start;
+    padding: 12px;
+    border: 1px solid #d5d9d9;
+    border-radius: 6px;
+    background-color: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.assistantProductCard:hover {
+    border-color: #c7d3df;
+    box-shadow: 0 4px 14px rgba(15, 17, 17, 0.12);
+}
+
+.assistantProductCard .itemImg {
+    width: 100%;
+    height: 120px;
+    padding: 6px;
+    border-radius: 4px;
+    background-color: #f7f8f8;
+    overflow: hidden;
+}
+
+.assistantProductCard .itemImg img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+.assistantProductCard .itemName p {
+    margin: 0 0 8px;
+    color: #007185;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.assistantProductCard .itemDesc p {
+    margin: 0;
+    color: #333333;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.assistantProductCard .itemPrice {
+    padding-left: 10px;
+    border-left: 1px solid #e7e7e7;
+}
+
+.assistantProductCard .itemPrice p {
+    margin: 0 0 12px;
+    color: #b12704;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.assistantProductCard .itemPrice p::before {
+    content: "$";
+    margin-right: 2px;
+    font-size: 12px;
+    vertical-align: top;
+}
+
+.assistantProductCard .addToCartButton {
+    width: 100%;
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 10px;
+    border: 1px solid #fcd200;
+    border-radius: 999px;
+    background-color: #ffd814;
+    color: #0f1111;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.assistantProductCard .addToCartButton:hover {
+    background-color: #f7ca00;
+}
+
+.assistantEmptyState {
+    padding: 42px 16px;
+    border: 1px dashed #d5d9d9;
+    border-radius: 8px;
+    color: #565959;
+    font-size: 15px;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .assistantPage {
+        grid-template-columns: 1fr;
+    }
+
+    .assistantSearchBox {
+        position: static;
+    }
+}
+
+@media (max-width: 620px) {
+    .assistantPage {
+        width: calc(100% - 24px);
+        margin-top: 16px;
+    }
+
+    .assistantSearchBox,
+    .assistantResultsBox {
+        padding: 14px;
+    }
+
+    .assistantResultsTop {
+        flex-direction: column;
+    }
+
+    .assistantStatus {
+        max-width: none;
+        text-align: left;
+    }
+
+    .assistantProductCard {
+        grid-template-columns: 1fr;
+    }
+
+    .assistantProductCard .itemImg {
+        height: 170px;
+    }
+
+    .assistantProductCard .itemPrice {
+        padding-left: 0;
+        border-left: none;
+    }
+}

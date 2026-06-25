@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block ai_shopping_assistant_css %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/ai_shopping_assistant.css' %}">
+<script src="{% static 'js/ai_shopping_assistant.js' %}" defer></script>
+{% endblock ai_shopping_assistant_css %}
+
+{% block ai_shopping_assistant %}
+<div class="assistantPage">
+    <section class="assistantSearchBox">
+        <div class="assistantHeading">
+            <p class="assistantSmallText">AI Shopping Assistant</p>
+            <h1>Describe your product</h1>
+            <p>Write what you want, your budget, size, color, brand, or the problem you want to solve.</p>
+        </div>
+
+        <form class="assistantForm" data-request-url="/ai-shopping-assistant">
+            {% csrf_token %}
+            <label for="product-description">Product description</label>
+            <textarea id="product-description" name="product-description" rows="6" placeholder="Example: I need wireless headphones under 80 dollars with strong battery life."></textarea>
+
+            <div class="assistantExamples">
+                <button type="button" class="descriptionExample" data-text="I need a study desk lamp with warm light, low power use, and a modern look.">Desk lamp</button>
+                <button type="button" class="descriptionExample" data-text="I want comfortable running shoes for daily walking and light jogging.">Running shoes</button>
+                <button type="button" class="descriptionExample" data-text="Find a simple coffee table for a small living room, preferably wood style.">Coffee table</button>
+            </div>
+
+            <button class="assistantSubmitButton" type="submit">Find Products</button>
+        </form>
+    </section>
+
+    <section class="assistantResultsBox">
+        <div class="assistantResultsTop">
+            <div>
+                <p class="assistantSmallText">Results</p>
+                <h2>Product matches</h2>
+            </div>
+            <p class="assistantStatus">Your results will appear here.</p>
+        </div>
+
+        <div class="assistantProductList"></div>
+    </section>
+</div>
+{% endblock ai_shopping_assistant %}
