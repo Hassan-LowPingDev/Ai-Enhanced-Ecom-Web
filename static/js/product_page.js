@@ -2,14 +2,27 @@ function callback(entries, observer) {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             let section = document.querySelector('.relatedProduct')
+            if (!section) {
+                observer.unobserve(entry.target)
+                return
+            }
             const category = section.dataset.category
             const offset = section.childElementCount
             fetch(`/products-by-category?category=${category}&offset=${offset}`, {
                 method: 'GET'
             })
 
-                .then(res => res.json())
+                .then(res => {
+                    if (!res.ok) {
+                        throw new Error('Could not load products')
+                    }
+                    return res.json()
+                })
                 .then(data => {
+                    if (data.length === 0) {
+                        observer.unobserve(entry.target)
+                        return
+                    }
                     data.forEach(product => {
                         let item = document.createElement('div');
                         item.classList.add('item');
@@ -62,8 +75,13 @@ function callback(entries, observer) {
                         section.appendChild(item);
                     })
                     const lastElement = section.lastElementChild
-                    observer.unobserve(section)
-                    observer.observe(lastElement)
+                    observer.unobserve(entry.target)
+                    if (lastElement) {
+                        observer.observe(lastElement)
+                    }
+                })
+                .catch(error => {
+                    observer.unobserve(entry.target)
                 })
         }
     }
@@ -72,7 +90,9 @@ function callback(entries, observer) {
 
 const observer = new IntersectionObserver(callback, {})
 let section = document.querySelector('.relatedProduct')
-observer.observe(section)
+if (section) {
+    observer.observe(section)
+}
 
 
 
@@ -87,4 +107,6 @@ items.forEach(item => {
 
 
 let submitButton = document.querySelector('.addToCartButton')
+if (submitButton) {
     submitButton.addEventListener('click', addToCartButtonValueStoreFunction)
+}

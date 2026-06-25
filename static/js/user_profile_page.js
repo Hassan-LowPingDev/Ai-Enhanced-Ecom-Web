@@ -57,15 +57,19 @@ function extendButtonFunction(e, order) {
 }
 
 
-async function LoadMoreButtonFunction(e, limit, offset, ordersContainer) {
-    let newOrdersData = await getOrders('get-orders', limit, offset + limit)
+async function LoadMoreButtonFunction(e, limit, offset, ordersContainer, orderStatus) {
+    let newOrdersData = await getOrders('get-orders', limit, offset + limit, orderStatus)
+    if (newOrdersData.error) {
+        showMessagePopUp('Could not load more orders.')
+        return
+    }
     let newOrders = newOrdersData.results
     if (newOrders.length > 0) {
         createOrderRows(newOrders, ordersContainer, offset + limit)
         e.target.remove()
 
         let LoadMoreButton = document.createElement('button')
-        LoadMoreButton.addEventListener('click', e => LoadMoreButtonFunction(e, limit, offset + limit, ordersContainer))
+        LoadMoreButton.addEventListener('click', e => LoadMoreButtonFunction(e, limit, offset + limit, ordersContainer, orderStatus))
         LoadMoreButton.classList.add('LoadMoreButton')
         LoadMoreButton.innerText = 'Load More'
 
@@ -124,10 +128,23 @@ function createOrderRows(orders, ordersContainer, orderCount) {
 }
 
 
-async function getOrders(request_url, limit, offset) {
-    let data = await fetch(`${request_url}?limit=${limit}&offset=${offset}`)
-    let response = await data.json()
-    return response
+async function getOrders(request_url, limit, offset, orderStatus = '') {
+    let url = `${request_url}?limit=${limit}&offset=${offset}`
+    if (orderStatus) {
+        url += `&order_status=${encodeURIComponent(orderStatus)}`
+    }
+
+    try {
+        let data = await fetch(url)
+        if (!data.ok) {
+            return { results: [], error: true }
+        }
+        let response = await data.json()
+        return response
+    }
+    catch (error) {
+        return { results: [], error: true }
+    }
 }
 
 
@@ -139,13 +156,8 @@ async function getUserProfilePageData(element, limit = 2, offset = 0) {
     let dataContainerName = element.dataset.dataContainerName;
 
     if (dataContainerName == 'currentOrders') {
-        let ordersData = await getOrders('get-orders', limit, offset)
-        let orders = []
-        ordersData.results.forEach(order => {
-            if (order.order_status === 'pending') {
-                orders.push(order)
-            }
-        })
+        let ordersData = await getOrders('get-orders', limit, offset, 'pending')
+        let orders = ordersData.results
 
         Array.from(infoContainer.children).forEach(child => child.style.display = 'none')
 
@@ -191,7 +203,13 @@ async function getUserProfilePageData(element, limit = 2, offset = 0) {
         // orderRowDiv.classList.add('orderRowDiv')
         // ordersContainer.appendChild(orderRowDiv)
 
-        if (orders.length === 0) {
+        if (ordersData.error) {
+            let emptyText = document.createElement('div')
+            emptyText.innerText = 'Could not load current orders.'
+            emptyText.classList.add('emptyText')
+            ordersContainer.appendChild(emptyText)
+        }
+        else if (orders.length === 0) {
             let emptyText = document.createElement('div')
             emptyText.innerText = 'You have no current orders.'
             emptyText.classList.add('emptyText')
@@ -201,7 +219,7 @@ async function getUserProfilePageData(element, limit = 2, offset = 0) {
             createOrderRows(orders, ordersContainer, orderCount)
 
             let LoadMoreButton = document.createElement('button')
-            LoadMoreButton.addEventListener('click', e => LoadMoreButtonFunction(e, limit, offset, ordersContainer))
+            LoadMoreButton.addEventListener('click', e => LoadMoreButtonFunction(e, limit, offset, ordersContainer, 'pending'))
             LoadMoreButton.classList.add('LoadMoreButton')
             LoadMoreButton.innerText = 'Load More'
 
@@ -212,13 +230,8 @@ async function getUserProfilePageData(element, limit = 2, offset = 0) {
         infoContainer.appendChild(dataContainer)
     }
     else if (dataContainerName == 'orderHsitory') {
-        let ordersData = await getOrders('get-orders', limit, offset + limit)
-        let orders = []
-        ordersData.results.forEach(order => {
-            if (order.order_status === 'completed') {
-                orders.push(order)
-            }
-        })
+        let ordersData = await getOrders('get-orders', limit, offset, 'completed')
+        let orders = ordersData.results
 
         Array.from(infoContainer.children).forEach(child => child.style.display = 'none')
 
@@ -260,7 +273,13 @@ async function getUserProfilePageData(element, limit = 2, offset = 0) {
 
         let orderCount = offset
 
-        if (orders.length === 0) {
+        if (ordersData.error) {
+            let emptyText = document.createElement('div')
+            emptyText.innerText = 'Could not load completed orders.'
+            emptyText.classList.add('emptyText')
+            ordersContainer.appendChild(emptyText)
+        }
+        else if (orders.length === 0) {
             let emptyText = document.createElement('div')
             emptyText.innerText = 'You have no completed orders.'
             emptyText.classList.add('emptyText')
@@ -270,11 +289,7 @@ async function getUserProfilePageData(element, limit = 2, offset = 0) {
             createOrderRows(orders, ordersContainer, orderCount)
 
             let LoadMoreButton = document.createElement('button')
-            LoadMoreButton.addEventListener('click', async e => {
-                let newOrdersData = await getOrders(dataContainerName, limit, offset + limit)
-                let newOrders = newOrdersData.results
-                createOrderRows(newOrders, ordersContainer, offset)
-            })
+            LoadMoreButton.addEventListener('click', e => LoadMoreButtonFunction(e, limit, offset, ordersContainer, 'completed'))
             LoadMoreButton.classList.add('LoadMoreButton')
             LoadMoreButton.innerText = 'Load More'
 

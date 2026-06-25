@@ -15,12 +15,14 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from rest_framework import status
+from rest_framework.exceptions import ValidationError
 from google import genai
 from google.genai import types
 import json
 from django.db.models.functions import Lower
 
 
+client = genai.Client(api_key='AIzaSyA16c-mJxa2FxlpRrMvPlegsNsHOn7A1k0')
 
 
 def aiShoppingAssistant(request):
@@ -122,10 +124,12 @@ User need: "{productDescription}"
                 query |= Q(name__icontains=keyword)
                 query |= Q(category__icontains=keyword)
                 query |= Q(desc__icontains=keyword)
-            queryset = Products.objects.filter(Q(query) & Q(category=category)).annotate(price_validated=
-                                                                                        Case(When(price__lte=max_price, then=0),
-                                                                                            default=1,
-                                                                                            output_field=IntegerField())).order_by('price_validated')
+            queryset = Products.objects.filter(Q(query) & Q(category=category))
+            if max_price is not None:
+                queryset=queryset.annotate(price_validated=
+                                            Case(When(price__lte=max_price, then=0),
+                                            default=1,
+                                            output_field=IntegerField())).order_by('price_validated')
             serializer = ProductSerializer(queryset, many=True)
             products+=list(serializer.data)
         return JsonResponse({
@@ -208,8 +212,19 @@ class SearchProductsAPIView(generics.ListAPIView):
     pagination_class=LimitOffsetPagination
 
     def get_queryset(self):
-        keywords = self.request.GET.get('keywords').split(',')
-        print(self.request.GET.get('keywords'))
+        keywords_text = self.request.GET.get('keywords', '').strip()
+        if not keywords_text:
+            raise ValidationError({'keywords': 'keywords query parameter is required.'})
+
+        keywords = []
+        for keyword in keywords_text.split(','):
+            keyword = keyword.strip()
+            if keyword:
+                keywords.append(keyword)
+
+        if not keywords:
+            raise ValidationError({'keywords': 'At least one keyword is required.'})
+
         query = Q()
         for keyword in keywords:
             query |= Q(name__icontains=keyword)
@@ -244,7 +259,13 @@ class GetProductsByCategoryAPIView(generics.ListAPIView):
 
     def get_queryset(self):
         category=self.request.GET.get('category', '')
-        offset=int(self.request.GET.get('offset', 0))
+        try:
+            offset=int(self.request.GET.get('offset', 0))
+        except ValueError:
+            raise ValidationError({'offset': 'Offset must be a number.'})
+
+        if offset < 0:
+            raise ValidationError({'offset': 'Offset cannot be negative.'})
 
         start_index=offset
         end_index=offset+6
@@ -279,7 +300,14 @@ class OrderAPIView(generics.ListCreateAPIView):
 
     def get_queryset(self): 
         query_set = super().get_queryset()
-        return query_set.filter(Q(user = self.request.user))
+        query_set = query_set.filter(Q(user = self.request.user))
+        order_status = self.request.GET.get('order_status', '')
+        if order_status:
+            status_values = [choice[0] for choice in Orders.OrderStatusChoices.choices]
+            if order_status not in status_values:
+                raise ValidationError({'order_status': 'Invalid order status.'})
+            query_set = query_set.filter(order_status=order_status)
+        return query_set.order_by('-created_at')
     
 
     def perform_create(self, serializer):
@@ -320,15 +348,27 @@ def create_account_page(request):
 
 
 def create_user(request):
-    username=request.POST.get('username')
-    email=request.POST.get('email')
-    password=request.POST.get('password')
+    if request.method != 'POST':
+        return redirect('create-account')
 
-    user = User.objects.create(first_name=username, email=email)
-    user.set_password(password)
-    user.save()
+    username=(request.POST.get('username') or '').strip()
+    email=(request.POST.get('email') or '').strip().lower()
+    password=request.POST.get('password') or ''
+
+    if not username or not email or not password:
+        return render(request, 'create_account_page.html', {
+            'error': 'Please fill all fields.',
+            'page_url': request.POST.get('page_url', '/')
+        }, status=400)
+
+    if User.objects.filter(email=email).exists():
+        return render(request, 'create_account_page.html', {
+            'error': 'This email already has an account.',
+            'page_url': request.POST.get('page_url', '/')
+        }, status=400)
+
+    user = User.objects.create_user(email=email, password=password, first_name=username)
     login(request, user)
-    # page_url=request.POST.get('page_url', '/')
     return redirect('/')
 
 

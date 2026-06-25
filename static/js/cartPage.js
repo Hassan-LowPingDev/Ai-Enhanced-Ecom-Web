@@ -250,22 +250,29 @@ else {
 
 
 async function purchaseButtonFunction(e) {
-    cartItems = JSON.parse(localStorage.getItem('cartItems') || '{}')
-    items = [];
+    let cartItems = JSON.parse(localStorage.getItem('cartItems') || '{}')
+    let items = [];
     Object.values(cartItems).forEach(item => {
-        item_data = {
+        let item_data = {
             'product': item.pk,
-            'price': item.price,
             'quantity': item.quantity
         }
         items.push(item_data)
     })
-    person_name = e.target.parentElement.querySelector('.nameInput').value;
-    contact_number = e.target.parentElement.querySelector('.numberInput').value;
-    address = e.target.parentElement.querySelector('.addressInput').value;
-    debit_card_number = e.target.parentElement.querySelector('.debitCardNumberInput').value;
-    order_status = 'pending';
-    total_price = Number(document.querySelector('.totalPriceDiv').dataset.totalPrice);
+    let person_name = e.target.parentElement.querySelector('.nameInput').value.trim();
+    let contact_number = e.target.parentElement.querySelector('.numberInput').value.trim();
+    let address = e.target.parentElement.querySelector('.addressInput').value.trim();
+    let debit_card_number = e.target.parentElement.querySelector('.debitCardNumberInput').value.trim();
+
+    if (items.length === 0) {
+        showMessagePopUp('Your cart is empty.')
+        return
+    }
+
+    if (!person_name || !contact_number || !address || !debit_card_number) {
+        showMessagePopUp('Please fill all order details.')
+        return
+    }
 
 
     const csrfToken = document.cookie
@@ -273,22 +280,38 @@ async function purchaseButtonFunction(e) {
         .find(row => row.startsWith('csrftoken='))
         ?.split('=')[1];
 
-    const response = await fetch('submit-order', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-CSRFToken': csrfToken
-        },
-        body: JSON.stringify({
-            'person_name': person_name,
-            'contact_number': contact_number,
-            'address': address,
-            'debit_card_number': debit_card_number,
-            'order_status': order_status,
-            'items': items,
-            'total_price': total_price
+    e.target.disabled = true
+
+    let response
+    try {
+        response = await fetch('submit-order', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrfToken
+            },
+            body: JSON.stringify({
+                'person_name': person_name,
+                'contact_number': contact_number,
+                'address': address,
+                'debit_card_number': debit_card_number,
+                'items': items
+            })
         })
-    })
+    }
+    catch (error) {
+        showMessagePopUp('Order could not be submitted. Please try again.')
+        e.target.disabled = false
+        return
+    }
+
+    let responseData = {}
+    try {
+        responseData = await response.json()
+    }
+    catch (error) {
+        responseData = {}
+    }
 
     if (response.ok) {
         let mainSection = document.querySelector('.mainSection')
@@ -310,7 +333,8 @@ async function purchaseButtonFunction(e) {
         localStorage.removeItem('cartItems')
     }
 
-    else {
+    else if (response.status === 401 || response.status === 403) {
+        e.target.disabled = false
         let logInPopUp = document.createElement('div')
         logInPopUp.classList.add('logInPopUp')
 
@@ -333,6 +357,7 @@ async function purchaseButtonFunction(e) {
 
         let passwordInput = document.createElement('input')
         passwordInput.id = 'passwordInput'
+        passwordInput.type = 'password'
         passwordInput.placeholder = 'Enter Your Password'
         passwordInput.classList.add('passwordInput')
         logInPopUp.appendChild(passwordInput)
@@ -346,34 +371,48 @@ async function purchaseButtonFunction(e) {
         let loginButton = document.createElement('button')
         loginButton.classList.add('loginButton')
         loginButton.innerText = 'Log In'
-        loginButton.addEventListener('click', e => {
-            fetch('log-in', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRFToken': csrfToken
-                },
-                body: JSON.stringify({
-                    'email': e.target.parentElement.querySelector('.emailInput').value,
-                    'password': e.target.parentElement.querySelector('.passwordInput').value
+        loginButton.addEventListener('click', async e => {
+            try {
+                let loginResponse = await fetch('log-in', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrfToken
+                    },
+                    body: JSON.stringify({
+                        'email': e.target.parentElement.querySelector('.emailInput').value,
+                        'password': e.target.parentElement.querySelector('.passwordInput').value
+                    })
                 })
-            })
-            .then(res=>{
-                showMessagePopUp((res.json())['message'])
-                if (res.ok){
-                let logInPopUp = document.querySelector('.logInPopUp').remove()
-                purchaseButtonFunction(e)
+                let loginData = {}
+                try {
+                    loginData = await loginResponse.json()
                 }
-            })
+                catch (error) {
+                    loginData = {}
+                }
+                showMessagePopUp(loginData.message || 'Login request completed.')
+                if (loginResponse.ok){
+                    document.querySelector('.logInPopUp')?.remove()
+                    showMessagePopUp('Logged in. Click Purchase again.')
+                }
+            }
+            catch (error) {
+                showMessagePopUp('Login failed. Please try again.')
+            }
         })
         logInPopUp.appendChild(loginButton)
 
         let createAccountLink = document.createElement('a')
-        createAccountLink.href = 'create-account-page'
+        createAccountLink.href = '/create-account'
         createAccountLink.innerText = "Don't Have Account ! (Click Here)"
         createAccountLink.classList.add('createAccountLink')
         logInPopUp.appendChild(createAccountLink)
         document.querySelector('.mainSection').appendChild(logInPopUp)
+    }
+    else {
+        e.target.disabled = false
+        showMessagePopUp(responseData.detail || responseData.message || 'Please check order details.')
     }
 }
 
@@ -381,7 +420,7 @@ async function purchaseButtonFunction(e) {
 let confirmOrderButton = document.querySelector('.confirmOrder')
 if (confirmOrderButton) {
     confirmOrderButton.addEventListener('click', e => {
-        parentElement = e.target.parentElement
+        let parentElement = e.target.parentElement
         e.target.remove()
         let paymentSection = document.createElement('div')
         paymentSection.classList.add('paymentSection')

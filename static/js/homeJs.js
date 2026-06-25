@@ -39,7 +39,7 @@ document.querySelectorAll('.itemSlideRightButton').forEach(button => {
 
 
 
-const oberver = new IntersectionObserver((entries, oberver) => {
+const observer = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             const category = entry.target.dataset.category;
@@ -48,15 +48,24 @@ const oberver = new IntersectionObserver((entries, oberver) => {
                 method: 'GET'
             })
 
-                .then(res => res.json())
+                .then(res => {
+                    if (!res.ok) {
+                        throw new Error('Could not load products')
+                    }
+                    return res.json()
+                })
                 .then(data => {
                     if (data.length === 0) {
-                        observer.unobserve(entry)
+                        observer.unobserve(entry.target)
                         return
                     }
                     // let category = data[0].category
                     let productSlide = document.querySelector(`.${category}-Slide`)
-                    oberver.unobserve(entry.target)
+                    if (!productSlide) {
+                        observer.unobserve(entry.target)
+                        return
+                    }
+                    observer.unobserve(entry.target)
 
                     data.forEach(product => {
                         let item = document.createElement('div');
@@ -110,7 +119,12 @@ const oberver = new IntersectionObserver((entries, oberver) => {
                         productSlide.appendChild(item);
 
                     })
-                    oberver.observe(productSlide.lastElementChild)
+                    if (productSlide.lastElementChild) {
+                        observer.observe(productSlide.lastElementChild)
+                    }
+                })
+                .catch(error => {
+                    observer.unobserve(entry.target)
                 })
         }
     })
@@ -125,7 +139,11 @@ product_slides.forEach(slide => {
     last_products.push(slide.lastElementChild);
 })
 
-last_products.forEach(last_product => oberver.observe(last_product))
+last_products.forEach(last_product => {
+    if (last_product) {
+        observer.observe(last_product)
+    }
+})
 
 
 

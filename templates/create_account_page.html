@@ -9,6 +9,9 @@
 {% block create_account_page %}
 <div class="createAccountDiv">
     <div class="createAccountHeading">Create Your Account</div>
+    {% if error %}
+    <div class="formError">{{ error }}</div>
+    {% endif %}
     <form action="create-user" method="post">
         {% csrf_token %}
         <label for="username">Username:</label>
